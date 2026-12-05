@@ -39,6 +39,12 @@ test-first on 🏰 islands, the risk register, and the user's word before any pu
 A plan with no `Pace:` line (started before 0.3) runs at learn: offer the choice once, on resume, and create the
 voyage's risks.md from templates/ if it is missing.
 
+## Other workflows
+During a voyage, lodestar is the only plan. Do not invoke another planning or execution workflow that may be installed
+(brainstorming, plan writing, plan execution, subagent-driven development, finishing a branch): its plan and its
+stops would compete with this one. Skills of method — debugging, verification, code review — may still be used
+inside a waypoint, under lodestar's gates.
+
 ## Read only what the moment needs
 
 - Load ONE step file at a time, per the plan's `Stage:` line: `steps/log.md` · `steps/plot.md` · `steps/sail.md`
@@ -100,7 +106,10 @@ the next action. Refresh only the current block: reread its notes, not the other
 ## The crew
 Fresh agents with no memory of this conversation. Use one only at the moments below — each costs a full cold
 start. Launch it with the Agent tool (general-purpose), its prompt = the agent file + the inputs it lists, never
-the conversation. Show its report as is, then settle its findings with the user in one batch (steps/plot.md 2c).
+the conversation. Show its report as is. Before settling, check each finding against what it cites (read the line, the plan
+section): mark it confirmed, or wrong with the line that disproves it — a reviewer can be wrong, and a finding
+applied unchecked can break what worked. Then settle the confirmed findings with the user in one batch
+(steps/plot.md 2c).
 
 | agent | when | file |
 |---|---|---|

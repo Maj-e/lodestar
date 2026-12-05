@@ -36,7 +36,9 @@ waypoint, files touched, "reached when".
 A waypoint under ~200 lines of diff: write it yourself — a cold start costs more. Otherwise send the shipwright
 (SKILL.md, The crew) with: the waypoint's section of passage-plan.md, the decisions it relies on, the project rules'
 Tests and No-go areas, the files it lists. ONE shipwright per island: for the next waypoint, resume it with
-SendMessage (it keeps its context) instead of starting a new one. It writes the code and runs the test; it never
+SendMessage (it keeps its context) instead of starting a new one. Pick its model when you start it, from the
+island's hardest waypoint: every waypoint mechanical (one or two files, every choice already in the plan) → a
+cheaper model (`model: sonnet`); work across several files, or a 🏰 or 🌋 island → the default model. It writes the code and runs the test; it never
 commits. When its code departs from a settled decision, correct it yourself — that is not a question for the user.
 The waypoint touches only the files it lists. If the shipwright reports that it needs another file or a decision
 that was not taken, or the work shows that an island already built must change: STOP — course change, in two messages:
@@ -61,6 +63,8 @@ wrong · fast: at most three lines on what is not obvious, no question. Update t
    A test that fails: first check whether it fails the same way on the base branch (its CI, or the fix's
    inherited red). If it does, it is not this waypoint's — write it under Sighted islands and carry on. If it does
    not, find the cause before touching code: read the error and the code it points to; never retry blindly.
+   Three fixes that each failed: stop fixing — the cause likely lies in the design, not the line. It is a course
+   change (3d): the problem first, as seen across the three attempts.
 2. List what the user should reread themselves.
 3. Tick the waypoint, write its commit line, THEN
    commit — the chart is updated before the commit, never after.
