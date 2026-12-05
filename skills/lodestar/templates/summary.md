@@ -14,6 +14,11 @@ Stage: Landed
 | decision | chosen | set aside | why |
 |---|---|---|---|
 
+## Risks left open
+<!-- the rows of risks.md accepted or sent to a ticket, with who decided -->
+| risk | status |
+|---|---|
+
 ## Course changes
 -
 

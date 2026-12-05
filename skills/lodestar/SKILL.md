@@ -17,11 +17,27 @@ The goal is that the user understands the fundamentals of what gets built — no
 | `.claude/lodestar/<feature>/passage-plan.md` | the voyage: heading, map, architecture, decisions, then each island's notes and waypoints |
 | `.claude/lodestar/<feature>/log.md` | one fix per session, newest on top, kept current as we go (templates/log.md) |
 | `.claude/lodestar/<feature>/archive.md` | details of finished islands and old fixes, read only on demand |
+| `.claude/lodestar/<feature>/risks.md` | every risk that stays open once the code ships, kept current (templates/risks.md) |
 | `.claude/lodestar/<feature>/summary.md` | written at landfall: how the voyage went, read only on demand |
 | `~/.claude/lodestar/lexicon.md` | an index of what the user knows, across all projects |
 
 Three levels: **the sea** is every ticket of the project · **a voyage** is one ticket, one problem to solve ·
 **an island** is one block of that voyage.
+
+## Pace
+The plan's `Pace:` line sets how much the voyage teaches. Suggested in Log 1a; the user changes it whenever they
+say so ("faster", "slow down"): write the new value at once and note it in the fix.
+
+| pace | Study (steps/study.md) | restatements (Log 1e · Plot 2b, 2g) | island lines at landfall (4d) |
+|---|---|---|---|
+| learn | in full: the user explains each concept and restates each block | the user restates | written by the user |
+| cruise | per concept, a 3–5 line explanation then one check question; trivial tool concepts grouped in one message | one question on what is easiest to get wrong | drafted by Claude, marked *drafted*; the user corrects |
+| fast | only concepts `unknown` or absent on 🏰 and 🌋 islands, taught as in cruise | none: shown, the user says go | drafted, as in cruise |
+
+Never changes with the pace: every "approved", decisions settled with the user, course changes, the crew's reviews,
+test-first on 🏰 islands, the risk register, and the user's word before any push, merge or deletion.
+A plan with no `Pace:` line (started before 0.3) runs at learn: offer the choice once, on resume, and create the
+voyage's risks.md from templates/ if it is missing.
 
 ## Read only what the moment needs
 
@@ -55,7 +71,7 @@ A new ticket: propose where it belongs, in one line, and let the user decide:
 - **part of a voyage in progress** → a new island on that voyage, recorded as a course change;
 - **a small problem** → a one-island voyage: every step still runs, each one short;
 - **a larger problem** → a full voyage.
-New voyage: create its folder from templates/, then read `steps/log.md`.
+New voyage: create its folder with passage-plan.md, log.md and risks.md from templates/, then read `steps/log.md`.
 
 ### 0c. Check the chart against the ground
 Before telling anything, compare the top fix of log.md with reality:
@@ -70,16 +86,16 @@ If they disagree, report it FIRST and let the user decide — before reading the
 
 ### 0d. Take the fix
 Show the chart first (no flag), then in a few lines: stage and position on the map, what happened last session, open questions waiting on someone,
-the next action. Refresh only the current block: reread its island summary or notes, not the others. Then wait.
+the next action. Refresh only the current block: reread its notes, not the others. Then wait.
 
 ## Gates — never crossed without the user
-- Log → Plot: every island is surveyed and the user has restated the map.
+- Log → Plot: every island is surveyed and the map is confirmed as Pace says (steps/log.md 1e).
 - Plot → Sail: the user wrote "approved" in answer to the voyage chart.
-- Study → Waypoints: every block of the island is ✓.
+- Study → Waypoints: every block of the island is ✓ (at `Pace: fast` an island may have none to study).
 - Waypoints → Build: the user wrote "approved" in answer to the island's waypoints. No code file of an island is
   edited before its own "approved".
 - Island → next island: the user says so. Waypoints of an approved island chain without a stop (steps/sail.md 3g).
-- Landfall → Landed: the user has added their lines to summary.md.
+- Landfall → Landed: no row of risks.md is left open, and the user has added their lines to summary.md.
 
 ## The crew
 Fresh agents with no memory of this conversation. Use one only at the moments below — each costs a full cold
@@ -94,6 +110,16 @@ the conversation. Show its report as is, then settle its findings with the user 
 | island reviewer | Sail: when every waypoint of an island is done | `agents/island-reviewer.md` |
 | red team | 🏰 islands — Plot, on the design · Sail, on the code of 🌋 (irreversible) islands only | `agents/red-team.md` |
 | landfall check | Landfall: before the summary | `agents/landfall-check.md` |
+
+## The risk register
+`risks.md` lists every risk that stays open once the code ships. Add a row the moment one appears, not at the end:
+- an attacker profile moved to "does not hold against" (Plot 2b, or after the red team in 2g or 3h);
+- a contingency or an open question accepted as a risk (Plot 2f, 2g);
+- a review finding the user chose not to fix, a red-team attack marked `predates`, a security item sent to
+  Sighted islands;
+- a decision taken knowing its downside.
+Before asking the user to accept a risk, say it in plain words: who, what they do, what it costs, what would catch
+it. Update a row's status when a waypoint fixes it or an island guards it. Landfall walks it row by row (4b).
 
 ## The chart
 `python3 <this skill>/scripts/map.py .claude/lodestar/<feature>/passage-plan.md [--transit]` draws the voyage.
@@ -113,7 +139,7 @@ When the user wants to revisit something already covered:
 
 | reason | when | what you do | what it leaves |
 |---|---|---|---|
-| theory | forgotten or not understood | reread the block's notes (archive.md if compacted); explain it differently from the first time; restate loop | the lexicon level, corrected; a second theory return to the same block → rewrite the island summary with the user |
+| theory | forgotten or not understood | reread the block's notes (archive.md if compacted); explain it differently from the first time; restate loop | the lexicon level, corrected; a second theory return to the same block → rewrite the block's notes with the user (plan, or archive.md if compacted) |
 | code | how it was built | find the block's waypoint commits in the plan; show the key lines; teach what they rest on | nothing to change |
 | decision | doubting a choice | show the decision row: options, choice, why. If the user wants to change it, list what depends on it first | confirmed, or reopened as a course change the user settles |
 | problem | current work shows the block is wrong | check it; the fix becomes a new waypoint | a waypoint added, with its reason |

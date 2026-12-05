@@ -9,21 +9,30 @@ A voyage with a 🏰 island: when a security scanner is installed (for instance 
 of changes), offer it on the full diff — it hunts classic code flaws, where the red team attacks the threat
 model. It runs only on the user's word: it costs time and tokens.
 
-### 4b. Sighted islands
-Hand over the list for the user to decide, item by item: new ticket · drop.
+### 4b. Risks
+Walk risks.md with the user, row by row, each said in plain words (who, what they do, what it costs, what would
+catch it). Every row still `open` ends as: fixed (a waypoint: set `Stage: Sail`) · accepted (by whom, today) ·
+ticket. No row stays open.
 
-### 4c. Summary
-First the USER writes 3 lines per island: what it does · why · what is dangerous. Do not hand over empty lines:
-recall each island's theme in one line, then a real question per line, worded for that island.
+### 4c. Sighted islands
+Hand over the list for the user to decide, item by item: new ticket · drop. A security item kept off the voyage
+also gets its row in risks.md.
+
+### 4d. Summary
+Three lines per island: what it does · why · what is dangerous. At `Pace: learn` the user writes them — do not hand
+over empty lines: recall each island's theme in one line, then a real question per line, worded for that island.
+At cruise or fast, draft them yourself from the voyage, marked *drafted*; the user corrects them.
 Write `summary.md` from templates/summary.md — how the voyage went, not how the system works (that is the docs'
-job): heading, islands and the user's summaries, decisions with the options set aside and why, course changes, the going-back table,
-concepts learnt. Then ask the user for their own lines. Gate: no landing without them.
+job): heading, islands and their three lines, decisions with the options set aside and why, the risks left open (accepted
+or ticketed, with who decided), course changes, the going-back table, concepts learnt (from the plan's Lexicon for
+this voyage). Then ask the user for their own lines. Gate: no landing without them — at fast, the user may waive
+them in so many words: write `waived by the user` under the heading.
 
-### 4d. Compact
+### 4e. Compact
 Append passage-plan.md and log.md to archive.md, under a heading with today's date, then delete them.
-The folder keeps summary.md, archive.md and research/ — the lexicon's `where` pointers still resolve.
+The folder keeps summary.md, risks.md, archive.md and research/ — the lexicon's `where` pointers still resolve.
 
-### 4e. Git
+### 4f. Git
 Offer what the project rules' Git section says (pull request · local merge · keep the branch). Nothing is pushed,
 merged or deleted without the user's word for that exact action.
 

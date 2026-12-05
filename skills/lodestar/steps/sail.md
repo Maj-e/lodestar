@@ -52,8 +52,9 @@ Do not handle it, do not raise it mid-waypoint.
 
 ### 3f. Teach the fundamentals
 Read the diff yourself. Explain what it rests on — the concept, why this shape, what it connects to in the
-pipeline — one concept at a time; by default only what is not obvious, line by line when the user asks. Then the
-check-understanding loop (restate · recap · revisit?). Update the lexicon for every concept met (steps/study.md format).
+pipeline — one concept at a time; by default only what is not obvious, line by line when the user asks. Then check
+understanding as Pace says — learn: restate · recap · revisit? · cruise: one question on what is easiest to get
+wrong · fast: at most three lines on what is not obvious, no question. Update the lexicon for every concept met (steps/study.md format).
 
 ### 3g. Log the waypoint
 1. Proof: the test output as is, from the shipwright's report or a rerun. No "should work".
@@ -72,11 +73,12 @@ When every waypoint of the island is ticked:
    HEAD) and its part of the route. A fix becomes a waypoint of its own.
    On a 🏰 island, also give it the threat model: it then checks the guarantees too. Only a 🌋 island
    (irreversible: format, migration, published contract) also gets the red team in `code` mode, same diff. An attack
-   that holds becomes a waypoint (its test first); one marked `predates` goes to Sighted islands.
-   All findings are settled in one batch (3b); fixes become waypoints that chain like the others.
+   that holds becomes a waypoint (its test first); one marked `predates` goes to Sighted islands and to risks.md.
+   All findings are settled in one batch (3b); fixes become waypoints that chain like the others. A finding the
+   user chooses not to fix gets its row in risks.md (SKILL.md, The risk register).
 2. Update the voyage README (project rules) once, for the whole island.
 3. Move the island's theory notes and waypoint details to archive.md (under a heading with the island's name). In
-   passage-plan.md keep the map line, the user's summary, the decisions, and the commit lines.
+   passage-plan.md keep the map line, the decisions, and the commit lines.
 4. Update the fix in log.md (SKILL.md, Keeping the fix current). Tick the island, move `⛵` to the next island's first block, set `Island phase: Study`, and show the chart with
    `--transit` (SKILL.md, The chart). The chart IS the recap at an island's end — do not also list the blocks.
 

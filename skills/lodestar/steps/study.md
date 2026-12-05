@@ -2,6 +2,14 @@
 
 Read only when the plan says `Island phase: Study`. Covers the current island alone; the others wait.
 
+**Pace (SKILL.md) sets how much of this runs.**
+- learn: all of it, as written below.
+- cruise: the lexicon check, but without asking the user to explain first — each study block gets a 3–5 line
+  explanation, then ONE check question in one line; a miss gets the full treatment below. Trivial tool concepts
+  (git, the shell, the package manager) are grouped in one message. No restatement after each block.
+- fast: only the concepts `unknown` or absent on a 🏰 or 🌋 island, taught as in cruise. Nothing to study: set
+  `Island phase: Waypoints` at once and say so in one line.
+
 ### Lexicon check — this island's concepts
 Take the concepts listed under this island in the Survey notes, tagged `stack` or `product`, as `<subject>/<concept>`
 keys. Look each one up with `grep -i` in ~/.claude/lodestar/lexicon.md, on the key AND its likely aliases; for a
@@ -14,12 +22,13 @@ Decide per entry:
 | understood, checked < 6 months ago | one-line reminder, skip (open `where` only if the user asks) |
 | understood older, or heard | one check question; if it misses, it becomes a study block |
 | unknown or absent | study block |
-Check one concept at a time, never a grouped list or a level menu: ask the user to explain what they understand
+Check one concept at a time, never a grouped list or a level menu (at learn): ask the user to explain what they understand
 of it, and deduce the level from the explanation — a level shown, not declared. An answer that does not say what
 the concept is ("it's SQL stuff") is not an explanation: ask for one, once. Study blocks become sub-blocks of the
 island on the map.
-After the island, write each studied entry back: level demonstrated, today's date, `where` = the island summary
-in this voyage's archive.md. Update an existing line; never add a second line for the same key.
+Record each concept checked in the plan's Lexicon for this voyage: level before now, level after once studied.
+After the island, write each studied entry back: level demonstrated, today's date, `where` = the island's theory
+notes in this voyage's archive.md (moved there at the island's end, steps/sail.md 3h). Update an existing line; never add a second line for the same key.
 This is the spaced revision: a concept is re-checked when a voyage needs it again after six months — never on a
 schedule of its own.
 

@@ -72,9 +72,14 @@ crossing; here is what each word means:
    restate each block. Then its **waypoints** — one waypoint, one commit — and its own decisions; nothing of the
    island is built until you write **"approved"** again. Then **build**: a builder agent writes each waypoint's
    code and runs its test; Claude reads the diff and teaches you what it rests on. A fresh reviewer reads the
-   island's code, and you write its three-line summary before the next island.
+   island's code before the next one.
 4. **Landfall — close the voyage.** A last check runs the full suite and tests the "done when" line. The docs page
-   is updated with verified claims only. Claude writes a summary of how the voyage went; you add your own lines.
+   is updated with verified claims only. You walk the risk register row by row: every risk still open is fixed,
+   accepted or sent to a ticket. Claude writes a summary of how the voyage went; you add your own lines.
+
+**Pace.** Each voyage has a pace, picked at the start and changed whenever you say so: *learn* (you explain each
+concept and restate each block), *cruise* (short explanations and one check question) or *fast* (only what is new
+on security and irreversible islands). Approvals, reviews, security tests and the risk register never change with it.
 
 ## The crew
 
@@ -97,6 +102,7 @@ Fresh agents with no memory of the conversation, sent only where a new pair of e
 | `.claude/lodestar/<feature>/passage-plan.md` | the voyage: map, architecture, decisions, waypoints |
 | `.claude/lodestar/<feature>/log.md` | one entry per session, newest first |
 | `.claude/lodestar/<feature>/archive.md` | finished islands and old entries — never read unless you ask |
+| `.claude/lodestar/<feature>/risks.md` | every risk that stays open once the code ships, kept current |
 | `.claude/lodestar/<feature>/summary.md` | written at landfall |
 | `~/.claude/lodestar/lexicon.md` | what you know, across all projects — one line per concept |
 
@@ -121,8 +127,9 @@ line points to where you learnt it; the explanation itself stays there.
 
 ## Status
 
-Version 0.2 — used by its author, tested on a handful of scenarios. 0.2 changes the passage plan's shape (the voyage
-is studied and built island by island): a voyage started with 0.1 needs its plan converted before it resumes. Planned next: an interactive menu for going
+Version 0.3 — used by its author, tested on a handful of scenarios. 0.3 adds the pace and the risk register; a voyage
+started with 0.2 resumes as is, at the learn pace, and gets a `risks.md` on resume. 0.2 changed the passage plan's
+shape (the voyage is studied and built island by island): a voyage started with 0.1 needs its plan converted. Planned next: an interactive menu for going
 back, with the map following the cursor.
 
 Feedback is welcome in the issues.

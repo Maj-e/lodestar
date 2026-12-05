@@ -18,13 +18,15 @@ Draw it as an ASCII flow in passage-plan.md, source on the left, user on the rig
 downstream uses is out of the route.
 Then the blocks: each new or modified block, its role in one sentence, what it reads and what it feeds, and why it
 has this shape rather than another. Mark every claim ✔ verified or ≈ assumed.
-One block per message; after each, check understanding: the user restates it, ask only about what was missed.
+One block per message; after each, check understanding as Pace says — learn: the user restates it, ask only about
+what was missed · cruise: one question on what is easiest to get wrong · fast: all blocks in one message, no question.
 
 **Threat model — every 🏰 island.** Tests only prove what someone thought to write down; a security island also
 needs who it must withstand. With the user, write in passage-plan.md, per 🏰 island:
 - holds against: each attacker profile, named by what they hold (database write, host root, an application
   account, the network path, a key or not);
-- does not hold against: the profiles left out, each with its reason — an accepted risk, said out loud;
+- does not hold against: the profiles left out, each with its reason — an accepted risk, said out loud, and a row
+  of risks.md (SKILL.md, The risk register);
 - guarantees: what the island promises, one line each ("a tampered record is detected") — on its results and
   on its state too ("a proof never disappears", "a counter never goes back"): the red team attacks only what is
   written here.
@@ -45,16 +47,19 @@ Confirm the sailing order: an island comes after those it reads from. Reorder th
 List what this route must NOT touch: the project rules' no-go areas, other tickets' files, colleagues' code.
 
 ### 2f. Contingencies
-For each known risk: how we would notice it, what we do if it happens.
+For each known risk: how we would notice it, what we do if it happens. A risk accepted rather than prevented also
+gets its row in risks.md.
 
 ### 2g. Before the gate
 1. Open questions: every cross-island one is answered, or written in Contingencies as an accepted risk.
    None may cross the gate silently. Questions of a single island wait for it.
-2. The user restates the architecture in their own words: where the information starts, where it goes, who it
-   serves, and why each island exists. Ask questions only on what the restatement missed.
+2. At `Pace: learn`, the user restates the architecture in their own words: where the information starts, where it
+   goes, who it serves, and why each island exists. Ask questions only on what the restatement missed. At cruise,
+   one question on what is easiest to get wrong; at fast, skip.
 3. Send the route reviewer (SKILL.md, The crew). Settle its findings in one batch, as in 2c.
 4. For each 🏰 island, send the red team in `design` mode with its threat model. Each attack is settled with the
-   user: the design changes, or the attacker moves to "does not hold against" with its reason — one batch, as in 2c. Its "Test that
+   user: the design changes, or the attacker moves to "does not hold against" with its reason and into risks.md — one
+   batch, as in 2c. Its "Test that
    proves it" lines are kept under the island: they become its test-first waypoints.
 
 GATE: show the voyage chart; the user writes "approved". No code file is edited before that word — and each island

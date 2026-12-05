@@ -2,6 +2,7 @@
 
 Stage: Log | Plot | Sail | Landfall
 Island phase: Study | Waypoints | Build
+Pace: learn | cruise | fast
 Voyage approved: no
 Branch: <git branch of this voyage>
 
@@ -17,7 +18,13 @@ Branch: <git branch of this voyage>
 | item | in / out | reason (already done · redundant with · deferred to · depends on) |
 |---|---|---|
 
+### Words of this voyage
+<!-- Code words whose everyday meaning misleads, and the plain word every message uses instead. -->
+| in the code | we say | why the code word misleads |
+|---|---|---|
+
 ### Lexicon for this voyage
+<!-- Filled during Study: one row per concept checked. Landfall's "Learnt" is copied from it. -->
 | term | stack / product | level before | level after |
 |---|---|---|---|
 
@@ -93,8 +100,6 @@ approved: no
   - test: <test-first: why> | suite at the end
   - reached when:
   - commit:
-
-**Island summary (written by the user):** what it does · why · what is dangerous
 
 ### Course changes
 | date | change | why |
