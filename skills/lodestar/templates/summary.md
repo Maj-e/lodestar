@@ -15,7 +15,7 @@ Stage: Landed
 |---|---|---|---|
 
 ## Risks left open
-<!-- the rows of risks.md accepted or sent to a ticket, with who decided -->
+<!-- the rows of risks.md accepted or deferred to a request, with who decided -->
 | risk | status |
 |---|---|
 
@@ -31,4 +31,4 @@ Stage: Landed
 - <lexicon key> — <level before> → <level after>
 
 ## In the user's words
-<what they take away from this ticket>
+<what they take away from this voyage>

@@ -52,11 +52,21 @@ Never deviate silently.
 Anything noticed off-route (nearby bug, possible improvement) goes to the "Sighted islands" list in passage-plan.md.
 Do not handle it, do not raise it mid-waypoint.
 
-### 3f. Teach the fundamentals
-Read the diff yourself. Explain what it rests on — the concept, why this shape, what it connects to in the
-pipeline — one concept at a time; by default only what is not obvious, line by line when the user asks. Then check
-understanding as Pace says — learn: restate · recap · revisit? · cruise: one question on what is easiest to get
-wrong · fast: at most three lines on what is not obvious, no question. Update the lexicon for every concept met (steps/study.md format).
+### 3f. Read the code together
+Read the diff yourself first, at every pace. Then, as Pace says:
+- fast: at most three lines on what is not obvious. No stop.
+- code and deep: show the code, before the commit, so that a remark still changes this waypoint:
+  1. **Where** — a small tree of the folders touched, each changed file marked `+` (new) or `~` (modified), with what
+     it is for in a few words.
+  2. **The code** — file by file, in the order the data flows: `file:line` as a title, one plain line on what this
+     part does and why, then the real lines from the diff in a code block, copied and never retyped or summarised.
+     About 60 lines of code per message; beyond that, one file per message. Show the logic; imports, generated
+     files and repeated data are named in one line, never hidden.
+  3. **What it connects to** — one line: who calls it, what it feeds.
+  Then stop. code: no question; the user reads, asks if they want, and says go. deep: the user says what the code
+  does and why it has this shape; ask only about what was missed.
+A remark that changes the code: fix it, rerun the test, show the changed lines again.
+Update the lexicon for every concept met (steps/study.md format).
 
 ### 3g. Log the waypoint
 1. Proof: the test output as is, from the shipwright's report or a rerun. No "should work".
@@ -68,7 +78,7 @@ wrong · fast: at most three lines on what is not obvious, no question. Update t
 2. List what the user should reread themselves.
 3. Tick the waypoint, write its commit line, THEN
    commit — the chart is updated before the commit, never after.
-Chain to the next waypoint without asking. Stop only for: a failing test that is not inherited red, a course change
+Chain to the next waypoint without asking: at code and deep, the user's go in 3f covers it. Otherwise stop only for: a failing test that is not inherited red, a course change
 (3d), or a decision the plan does not contain.
 
 ### 3h. End of an island
@@ -80,10 +90,24 @@ When every waypoint of the island is ticked:
    that holds becomes a waypoint (its test first); one marked `predates` goes to Sighted islands and to risks.md.
    All findings are settled in one batch (3b); fixes become waypoints that chain like the others. A finding the
    user chooses not to fix gets its row in risks.md (SKILL.md, The risk register).
-2. Update the voyage README (project rules) once, for the whole island.
-3. Move the island's theory notes and waypoint details to archive.md (under a heading with the island's name). In
+2. Code recap, once the findings are settled and their fixes committed. Write it from the island's real diff
+   (`git diff --stat`, then the diff), never from the plan or from memory, and append it to `code-recap.md`:
+   ```
+   ## Island <n> — <name> · <first>..<last commit>
+   **In one sentence:** <what the code does now that it did not do before>
+   **Read in this order:**
+   1. `file:line` — <what changed there · why>
+   **Proof:** <test name — what it proves>, one line each
+   **Look twice at:** <what a reviewer may question, and the answer; or "nothing">
+   ```
+   Every file of the diff appears, generated or data files grouped on one line. Plain words, at most 15 lines of
+   list: past that, group by role. A later waypoint that changes this island's code corrects its section.
+   Show the section to the user, at every pace: it is what they read before saying "next island". At deep, they
+   explain it back first.
+3. Update the voyage README (project rules) once, for the whole island.
+4. Move the island's theory notes and waypoint details to archive.md (under a heading with the island's name). In
    passage-plan.md keep the map line, the decisions, and the commit lines.
-4. Update the fix in log.md (SKILL.md, Keeping the fix current). Tick the island, move `⛵` to the next island's first block, set `Island phase: Study`, and show the chart with
-   `--transit` (SKILL.md, The chart). The chart IS the recap at an island's end — do not also list the blocks.
+5. Update the fix in log.md (SKILL.md, Keeping the fix current). Tick the island, move `⛵` to the next island's first block, set `Island phase: Study`, and show the chart with
+   `--transit` (SKILL.md, The chart). The chart is the recap of the route — do not also list the blocks.
 
 GATE: when the last island is ticked, set `Stage: Landfall` and read `steps/landfall.md`.

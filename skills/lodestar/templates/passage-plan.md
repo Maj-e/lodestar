@@ -2,14 +2,14 @@
 
 Stage: Log | Plot | Sail | Landfall
 Island phase: Study | Waypoints | Build
-Pace: learn | cruise | fast
+Pace: fast | code | deep
 Voyage approved: no
 Branch: <git branch of this voyage>
 
 ## 1. Log
 
 ### Heading
-> <quote of the ticket line — where the project says what it asks for>
+> <quote of the request line — where the project says what it asks for>
 
 - Goal (one sentence):
 - Done when:

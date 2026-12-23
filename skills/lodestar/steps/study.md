@@ -3,12 +3,11 @@
 Read only when the plan says `Island phase: Study`. Covers the current island alone; the others wait.
 
 **Pace (SKILL.md) sets how much of this runs.**
-- learn: all of it, as written below.
-- cruise: the lexicon check, but without asking the user to explain first — each study block gets a 3–5 line
-  explanation, then ONE check question in one line; a miss gets the full treatment below. Trivial tool concepts
-  (git, the shell, the package manager) are grouped in one message. No restatement after each block.
-- fast: only the concepts `unknown` or absent on a 🏰 or 🌋 island, taught as in cruise. Nothing to study: set
-  `Island phase: Waypoints` at once and say so in one line.
+- deep: all of it, as written below.
+- code: only the concepts `unknown` or absent: a 3–5 line explanation each, trivial tool concepts (git, the shell,
+  the package manager) grouped in one message. No question, no restatement: the user learns from the code itself.
+- fast: as in code, but only on a 🏰 or 🌋 island.
+At code and fast, with nothing to study: set `Island phase: Waypoints` at once and say so in one line.
 
 ### Lexicon check — this island's concepts
 Take the concepts listed under this island in the Survey notes, tagged `stack` or `product`, as `<subject>/<concept>`
@@ -22,7 +21,7 @@ Decide per entry:
 | understood, checked < 6 months ago | one-line reminder, skip (open `where` only if the user asks) |
 | understood older, or heard | one check question; if it misses, it becomes a study block |
 | unknown or absent | study block |
-Check one concept at a time, never a grouped list or a level menu (at learn): ask the user to explain what they understand
+Check one concept at a time, never a grouped list or a level menu (at deep): ask the user to explain what they understand
 of it, and deduce the level from the explanation — a level shown, not declared. An answer that does not say what
 the concept is ("it's SQL stuff") is not an explanation: ask for one, once. Study blocks become sub-blocks of the
 island on the map.
@@ -38,7 +37,7 @@ schedule of its own.
 ahead (titles only, no explanation), then explain ONE, small and plain, and stop.
 
 **Depth-first.** Master every sub-block of the island in order. Open each block with why we look at it for THIS
-ticket — what it changes, or does not, in the work — before explaining anything.
+request — what it changes, or does not, in the work — before explaining anything.
 For each block, cover what applies:
 purpose · users and the decision it serves · what it adds · what it interacts with (inputs, dependents, what breaks) ·
 stakes and what is irreversible · domain concepts in plain words.

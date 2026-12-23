@@ -1,0 +1,213 @@
+'\" t
+.TH LODESTAR 1 "2026-12-23" "lodestar 0.4" "Claude Code Skills"
+.SH NAME
+lodestar \- plan a piece of work, then build it step by step while understanding the code
+.SH SYNOPSIS
+.B /lodestar
+.RI [ feature ]
+.br
+.B /lodestar man
+.RI [ section ]
+.SH DESCRIPTION
+.B lodestar
+is a skill for Claude Code. It takes a request (a ticket, an idea, or a whole project) from its first reading
+to its finished code, over as many sessions as needed. The plan, the position and the risks are written to small files, so a new session resumes where the last
+one stopped.
+.PP
+The commands are typed in Claude Code, not in the shell.
+.TP
+.BI /lodestar " feature"
+Start the voyage named
+.IR feature ,
+or resume it.
+.TP
+.B /lodestar
+List the voyages of the project with their stage, then the next request.
+.TP
+.BI "/lodestar man" " section"
+Show this manual, or one section of it, for example
+.BR "/lodestar man modes" .
+.PP
+Lodestar never starts on its own. For a new request, Claude only offers it in one line.
+.SH WORDS
+.TP
+.B sea
+Everything the project has to do.
+.TP
+.B voyage
+One request, one goal: a ticket, a feature, or a whole project.
+.TP
+.B island
+One block of that voyage.
+.TP
+.B waypoint
+One step of the build: one commit.
+.TP
+.B fix
+The saved position: where you stopped and what comes next.
+.SH STAGES
+.TP
+.B 1. Log
+Quote the request, write the goal in one sentence, sort what is in scope, list the islands.
+.TP
+.B 2. Plot
+Draw the path of the information, settle the decisions that cross islands, order the islands. Ends when you write
+.BR approved .
+.TP
+.B 3. Sail
+Island by island: study what is new, list the waypoints, wait for your
+.BR approved ,
+build, review, recap the code.
+.TP
+.B 4. Landfall
+Run the full test suite, walk the risks one by one, write the summary.
+.SH MODES
+The mode sets where Claude stops for you. It is chosen at the start and written on the
+.B Pace:
+line of the plan.
+.TP
+.B fast
+The plan. You approve it, then the code follows. Only new concepts on security and irreversible islands are explained.
+No stop between waypoints.
+.TP
+.B code
+The plan, then the code. Claude stops at every waypoint, before the commit, and shows the code. You read; there is no
+quiz. New concepts get a few lines.
+.TP
+.B deep
+Everything is sifted. In-depth questions on the plan, full theory, and you explain each waypoint's code yourself.
+.PP
+Change it at any time, in plain words: "go deep", "faster". One island may differ from the rest:
+.PP
+.RS
+.nf
+Pace: code \(pc island 2: deep
+.fi
+.RE
+.PP
+In a plan written before these modes,
+.B learn
+reads as deep and
+.B cruise
+as code.
+.SS What no mode changes
+Your approvals and decisions, the reviews, the tests written first on security islands, the code recap, the risk
+register, and your word before any push, merge or deletion.
+.SH READING THE CODE
+In
+.B code
+and
+.B deep
+modes, each waypoint is shown in three parts:
+.IP 1. 4
+.B Where:
+a small tree of the files, marked
+.B +
+(new) or
+.B ~
+(modified).
+.IP 2. 4
+.B The code:
+the real lines, file by file, each under its
+.I file:line
+with one line on what it does and why. About 60 lines per message.
+.IP 3. 4
+.B What it connects to:
+who calls it, what it feeds.
+.PP
+Say "go" to commit and move on. Make a remark, and Claude fixes the code, reruns the test and shows the lines again.
+.SS Code recap
+At the end of each island, in every mode, Claude writes a section of
+.I code-recap.md
+from the real diff: what the code does now, the files in reading order, which test proves what, and what a reviewer
+may question. Keep it open during the review.
+.SH WHAT YOU CAN SAY
+Any language works.
+.TP
+.B approved
+Accept the plan, or the waypoints of an island. No code is written before it.
+.TP
+.B go
+Carry on.
+.TP
+.B let's stop
+Save the position and show the map.
+.TP
+.B let's go back
+Show the map with numbers. Answer with a place and a reason, for example
+.BR "2b code" .
+Reasons: theory, code, decision, problem, link.
+.SH MAP SYMBOLS
+.TS
+l l.
+🏝️	ordinary island
+🌋	irreversible (data format, migration, published contract)
+🏰	security
+🌫️	open questions
+✓	done
+📍	you are here, while planning
+⛵	you are here, while building
+⭐	the goal
+.TE
+.SH AGENTS
+Fresh agents, with no memory of the conversation, sent only at set moments.
+.TP
+.B researcher
+Answers a question from the documentation.
+.TP
+.B route reviewer
+Looks for gaps in the plan before you approve it.
+.TP
+.B shipwright
+Writes the code of large waypoints. Never commits.
+.TP
+.B island reviewer
+Reviews an island's code against the plan, dead code included.
+.TP
+.B red team
+Attacks the design of security islands, and the code of irreversible ones.
+.TP
+.B landfall check
+Runs the full suite and checks the goal at the end.
+.SH FILES
+.TP
+.I .claude/lodestar.md
+Project rules: where requests are written, tests, no-go areas, docs, git.
+.TP
+.I .claude/lodestar/<feature>/passage-plan.md
+The plan: goal, map, decisions, waypoints.
+.TP
+.I .claude/lodestar/<feature>/log.md
+One entry per session, newest first.
+.TP
+.I .claude/lodestar/<feature>/code-recap.md
+One section per finished island.
+.TP
+.I .claude/lodestar/<feature>/risks.md
+Every risk that stays open once the code ships.
+.TP
+.I .claude/lodestar/<feature>/archive.md
+Details of finished islands.
+.TP
+.I .claude/lodestar/<feature>/summary.md
+How the voyage went, written at the end.
+.TP
+.I ~/.claude/lodestar/lexicon.md
+The concepts you know, across all projects.
+.SH EXAMPLES
+.TP
+.B /lodestar vouchers
+Start or resume that voyage.
+.TP
+.B "code, but deep on island 2"
+Read the code everywhere, sift the second island.
+.TP
+.B 3a decision
+After "let's go back": reopen the reasons for a choice made on island 3, block a.
+.SH SEE ALSO
+The
+.I README.md
+of the repository. The full rules Claude follows are in
+.I skills/lodestar/SKILL.md
+and
+.IR skills/lodestar/steps/ .

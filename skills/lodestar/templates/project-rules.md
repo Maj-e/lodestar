@@ -2,12 +2,12 @@
 
 <!-- Read by lodestar at the start of every voyage. Written on the first voyage; edit by hand at will. -->
 
-## Tickets
+## Requests
 - Source of truth:
 - How to quote one:
 
 ## Backlog
-- Full list of tickets: <path or URL | none>
+- Full list of requests: <path or URL | none>
 
 ## Tests
 - One module:

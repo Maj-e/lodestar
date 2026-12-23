@@ -1,7 +1,7 @@
 ---
 name: lodestar
 description: "Plan-first, multi-session feature workflow that teaches as it goes. Use on /lodestar, or to resume
-  a voyage when .claude/lodestar/<name>/ exists. For a new ticket, only offer it in one line; never auto-launch."
+  a voyage when .claude/lodestar/<name>/ exists. For a new request, only offer it in one line; never auto-launch."
 argument-hint: <feature name>
 ---
 
@@ -13,30 +13,33 @@ The goal is that the user understands the fundamentals of what gets built — no
 
 | file | what it holds |
 |---|---|
-| `.claude/lodestar.md` | project rules: tickets, backlog, tests, no-go areas, mockups, docs, git policy |
+| `.claude/lodestar.md` | project rules: requests, backlog, tests, no-go areas, mockups, docs, git policy |
 | `.claude/lodestar/<feature>/passage-plan.md` | the voyage: heading, map, architecture, decisions, then each island's notes and waypoints |
 | `.claude/lodestar/<feature>/log.md` | one fix per session, newest on top, kept current as we go (templates/log.md) |
 | `.claude/lodestar/<feature>/archive.md` | details of finished islands and old fixes, read only on demand |
 | `.claude/lodestar/<feature>/risks.md` | every risk that stays open once the code ships, kept current (templates/risks.md) |
+| `.claude/lodestar/<feature>/code-recap.md` | one section per finished island: what its code does and in what order to read it, for the review (steps/sail.md 3h) |
 | `.claude/lodestar/<feature>/summary.md` | written at landfall: how the voyage went, read only on demand |
 | `~/.claude/lodestar/lexicon.md` | an index of what the user knows, across all projects |
 
-Three levels: **the sea** is every ticket of the project · **a voyage** is one ticket, one problem to solve ·
+Three levels: **the sea** is everything the project has to do · **a voyage** is one request, one goal
+(a ticket, a feature, or a whole project) ·
 **an island** is one block of that voyage.
 
 ## Pace
-The plan's `Pace:` line sets how much the voyage teaches. Suggested in Log 1a; the user changes it whenever they
-say so ("faster", "slow down"): write the new value at once and note it in the fix.
+The plan's `Pace:` line sets where the voyage stops for the user. Suggested in Log 1a; the user changes it whenever
+they say so ("faster", "go deep"): write the new value at once and note it in the fix. One island may differ from
+the voyage: `Pace: code · island 2: deep`.
 
-| pace | Study (steps/study.md) | restatements (Log 1e · Plot 2b, 2g) | island lines at landfall (4d) |
-|---|---|---|---|
-| learn | in full: the user explains each concept and restates each block | the user restates | written by the user |
-| cruise | per concept, a 3–5 line explanation then one check question; trivial tool concepts grouped in one message | one question on what is easiest to get wrong | drafted by Claude, marked *drafted*; the user corrects |
-| fast | only concepts `unknown` or absent on 🏰 and 🌋 islands, taught as in cruise | none: shown, the user says go | drafted, as in cruise |
+| pace | the plan (Log 1e · Plot 2b, 2g) | theory (steps/study.md) | each waypoint (steps/sail.md 3f) | end of an island (3h) | island lines at landfall (4d) |
+|---|---|---|---|---|---|
+| fast — the plan | shown, the user says go | only concepts `unknown` or absent on 🏰 and 🌋 islands | no stop | code recap shown | drafted by Claude, marked *drafted*; the user corrects |
+| code — the plan, then the code | one question on what is easiest to get wrong | only concepts `unknown` or absent, 3–5 lines each, no question | **stop: the user reads the code**, no quiz | code recap read together | drafted, as in fast |
+| deep — everything sifted | the user restates; then in-depth questions: why this choice and not the other, what breaks if it is wrong | in full: the user explains each concept and restates each block | **stop: the user reads the code**, then explains it | code recap, explained by the user | written by the user |
 
 Never changes with the pace: every "approved", decisions settled with the user, course changes, the crew's reviews,
-test-first on 🏰 islands, the risk register, and the user's word before any push, merge or deletion.
-A plan with no `Pace:` line (started before 0.3) runs at learn: offer the choice once, on resume, and create the
+test-first on 🏰 islands, the code recap of each island, the risk register, and the user's word before any push, merge or deletion.
+Older plans: `learn` reads as deep, `cruise` as code. A plan with no `Pace:` line (started before 0.3) runs at deep: offer the choice once, on resume, and create the
 voyage's risks.md from templates/ if it is missing.
 
 ## Other workflows
@@ -58,6 +61,12 @@ inside a waypoint, under lodestar's gates.
 
 ## 0. Start
 
+### The manual
+`/lodestar man`: run `MANWIDTH=80 man <this skill>/lodestar.1 | col -bx`, paste the output as is in a code block, and
+stop: no project rules, no voyage, no comment. `/lodestar man <section>` (`man modes`): that section only. No `man`
+on the machine: read the file and show its text. A change to the modes, commands or files of this skill updates
+lodestar.1 in the same commit.
+
 ### 0a. Project rules
 Look for `.claude/lodestar.md` in the current directory, then in each parent up to the repository root, then
 below: `find . -maxdepth 4 -path '*/.claude/lodestar.md' -not -path '*/node_modules/*'`. A voyage started from a
@@ -72,8 +81,8 @@ subfolder lives there, not where the session opens.
 ### 0b. The sea — find or sort the voyage
 `/lodestar <feature>`: open `.claude/lodestar/<feature>/`.
 `/lodestar` alone: show the sea — one line per folder in `.claude/lodestar/` (name + `Stage:` line; `Landed`
-ones last), then the next ticket from the project rules' ticket source when it gives an order. Let the user pick.
-A new ticket: propose where it belongs, in one line, and let the user decide:
+ones last), then the next request from the project rules' source when it gives an order. Let the user pick.
+A new request: propose where it belongs, in one line, and let the user decide:
 - **part of a voyage in progress** → a new island on that voyage, recorded as a course change;
 - **a small problem** → a one-island voyage: every step still runs, each one short;
 - **a larger problem** → a full voyage.
@@ -88,7 +97,7 @@ Before telling anything, compare the top fix of log.md with reality:
   voyage's branch: a red base turns every check of the voyage red;
 - the last commit matches the last ticked waypoint;
 - uncommitted changes.
-If they disagree, report it FIRST and let the user decide — before reading the ticket or any code.
+If they disagree, report it FIRST and let the user decide — before reading the request or any code.
 
 ### 0d. Take the fix
 Show the chart first (no flag), then in a few lines: stage and position on the map, what happened last session, open questions waiting on someone,
@@ -100,7 +109,8 @@ the next action. Refresh only the current block: reread its notes, not the other
 - Study → Waypoints: every block of the island is ✓ (at `Pace: fast` an island may have none to study).
 - Waypoints → Build: the user wrote "approved" in answer to the island's waypoints. No code file of an island is
   edited before its own "approved".
-- Island → next island: the user says so. Waypoints of an approved island chain without a stop (steps/sail.md 3g).
+- Island → next island: the island's code recap was shown, and the user says so. Waypoints of an approved island chain without a stop at
+  fast; at code and deep, each one waits for the user to have read its code (steps/sail.md 3f).
 - Landfall → Landed: no row of risks.md is left open, and the user has added their lines to summary.md.
 
 ## The crew
